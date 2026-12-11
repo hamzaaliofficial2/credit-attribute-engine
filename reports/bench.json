@@ -1,0 +1,438 @@
+{
+  "catalog_version": "2024.2",
+  "attributes": [
+    "open_trades__v1",
+    "oldest_trade_months__v1",
+    "rev_util__v1",
+    "rev_util__v2",
+    "rev_util_max_6m__v1",
+    "rev_bal_slope_12m__v1",
+    "transactor_share_12m__v1",
+    "pay_ratio_6m__v1",
+    "inst_paydown_12m__v1",
+    "dq30_trades_12m__v1",
+    "worst_bucket_24m__v1",
+    "months_since_dq__v1",
+    "total_balance__v1"
+  ],
+  "data": {
+    "reports": 8431388,
+    "consumers": 50000,
+    "tradelines": 199538,
+    "late_reports": 473480,
+    "second_versions": 54761
+  },
+  "parity": {
+    "pit": {
+      "consumers": 1927,
+      "attributes": 13,
+      "mismatched_values": 0,
+      "by_attribute": {}
+    },
+    "latest": {
+      "consumers": 1927,
+      "attributes": 13,
+      "mismatched_values": 0,
+      "by_attribute": {}
+    }
+  },
+  "compute": {
+    "runs": 23,
+    "total_seconds": 731.0,
+    "median_seconds_per_archive": 33.4
+  },
+  "leakage": {
+    "2022-12": {
+      "population": 43016,
+      "bad_rate": 0.1503,
+      "by_attribute": {
+        "open_trades__v1": {
+          "share_differs_bad": 0.0458,
+          "share_differs_good": 0.0393
+        },
+        "oldest_trade_months__v1": {
+          "share_differs_bad": 0.0,
+          "share_differs_good": 0.0
+        },
+        "rev_util__v1": {
+          "share_differs_bad": 0.8553,
+          "share_differs_good": 0.7801
+        },
+        "rev_util__v2": {
+          "share_differs_bad": 0.8553,
+          "share_differs_good": 0.7802
+        },
+        "rev_util_max_6m__v1": {
+          "share_differs_bad": 0.2805,
+          "share_differs_good": 0.1878
+        },
+        "rev_bal_slope_12m__v1": {
+          "share_differs_bad": 0.859,
+          "share_differs_good": 0.7963
+        },
+        "transactor_share_12m__v1": {
+          "share_differs_bad": 0.1025,
+          "share_differs_good": 0.0746
+        },
+        "pay_ratio_6m__v1": {
+          "share_differs_bad": 0.9027,
+          "share_differs_good": 0.8117
+        },
+        "inst_paydown_12m__v1": {
+          "share_differs_bad": 0.5758,
+          "share_differs_good": 0.5282
+        },
+        "dq30_trades_12m__v1": {
+          "share_differs_bad": 0.1121,
+          "share_differs_good": 0.0131
+        },
+        "worst_bucket_24m__v1": {
+          "share_differs_bad": 0.1548,
+          "share_differs_good": 0.0142
+        },
+        "months_since_dq__v1": {
+          "share_differs_bad": 0.2839,
+          "share_differs_good": 0.0254
+        },
+        "total_balance__v1": {
+          "share_differs_bad": 0.9978,
+          "share_differs_good": 0.9907
+        }
+      }
+    },
+    "2023-06": {
+      "population": 43175,
+      "bad_rate": 0.1518,
+      "by_attribute": {
+        "open_trades__v1": {
+          "share_differs_bad": 0.0526,
+          "share_differs_good": 0.0411
+        },
+        "oldest_trade_months__v1": {
+          "share_differs_bad": 0.0,
+          "share_differs_good": 0.0
+        },
+        "rev_util__v1": {
+          "share_differs_bad": 0.859,
+          "share_differs_good": 0.7895
+        },
+        "rev_util__v2": {
+          "share_differs_bad": 0.859,
+          "share_differs_good": 0.7895
+        },
+        "rev_util_max_6m__v1": {
+          "share_differs_bad": 0.2826,
+          "share_differs_good": 0.1967
+        },
+        "rev_bal_slope_12m__v1": {
+          "share_differs_bad": 0.8634,
+          "share_differs_good": 0.8045
+        },
+        "transactor_share_12m__v1": {
+          "share_differs_bad": 0.1057,
+          "share_differs_good": 0.0806
+        },
+        "pay_ratio_6m__v1": {
+          "share_differs_bad": 0.9085,
+          "share_differs_good": 0.8211
+        },
+        "inst_paydown_12m__v1": {
+          "share_differs_bad": 0.589,
+          "share_differs_good": 0.5295
+        },
+        "dq30_trades_12m__v1": {
+          "share_differs_bad": 0.1326,
+          "share_differs_good": 0.015
+        },
+        "worst_bucket_24m__v1": {
+          "share_differs_bad": 0.1825,
+          "share_differs_good": 0.0162
+        },
+        "months_since_dq__v1": {
+          "share_differs_bad": 0.3224,
+          "share_differs_good": 0.0286
+        },
+        "total_balance__v1": {
+          "share_differs_bad": 0.998,
+          "share_differs_good": 0.9912
+        }
+      }
+    }
+  },
+  "backtest": {
+    "train_archives": [
+      "2021-06",
+      "2021-12"
+    ],
+    "horizon_months": 12,
+    "by_test_archive": {
+      "2022-12": {
+        "pit_model_on_pit": {
+          "auc": 0.7563,
+          "ks": 0.39
+        },
+        "latest_model_on_latest": {
+          "auc": 0.7832,
+          "ks": 0.4368
+        },
+        "latest_model_on_pit": {
+          "auc": 0.7351,
+          "ks": 0.3499
+        }
+      },
+      "2023-06": {
+        "pit_model_on_pit": {
+          "auc": 0.7589,
+          "ks": 0.3928
+        },
+        "latest_model_on_latest": {
+          "auc": 0.7897,
+          "ks": 0.4441
+        },
+        "latest_model_on_pit": {
+          "auc": 0.7362,
+          "ks": 0.3514
+        }
+      }
+    }
+  },
+  "drift_psi_vs_2021_06": {
+    "2021-04": {
+      "open_trades__v1": 0.0003,
+      "oldest_trade_months__v1": 0.0397,
+      "rev_util__v1": 0.0006,
+      "rev_util__v2": 0.0004,
+      "rev_util_max_6m__v1": 0.0003,
+      "rev_bal_slope_12m__v1": 0.0003,
+      "transactor_share_12m__v1": 0.0,
+      "pay_ratio_6m__v1": 0.0004,
+      "inst_paydown_12m__v1": 0.0005,
+      "dq30_trades_12m__v1": 0.0001,
+      "worst_bucket_24m__v1": 0.0003,
+      "months_since_dq__v1": 0.0018,
+      "total_balance__v1": 0.0001
+    },
+    "2021-07": {
+      "open_trades__v1": 0.0001,
+      "oldest_trade_months__v1": 0.0069,
+      "rev_util__v1": 0.0002,
+      "rev_util__v2": 0.0002,
+      "rev_util_max_6m__v1": 0.0003,
+      "rev_bal_slope_12m__v1": 0.0004,
+      "transactor_share_12m__v1": 0.0,
+      "pay_ratio_6m__v1": 0.0002,
+      "inst_paydown_12m__v1": 0.0002,
+      "dq30_trades_12m__v1": 0.0,
+      "worst_bucket_24m__v1": 0.0,
+      "months_since_dq__v1": 0.0003,
+      "total_balance__v1": 0.0001
+    },
+    "2021-10": {
+      "open_trades__v1": 0.0012,
+      "oldest_trade_months__v1": 0.0796,
+      "rev_util__v1": 0.0003,
+      "rev_util__v2": 0.0004,
+      "rev_util_max_6m__v1": 0.0004,
+      "rev_bal_slope_12m__v1": 0.0006,
+      "transactor_share_12m__v1": 0.0,
+      "pay_ratio_6m__v1": 0.0004,
+      "inst_paydown_12m__v1": 0.0012,
+      "dq30_trades_12m__v1": 0.0004,
+      "worst_bucket_24m__v1": 0.0002,
+      "months_since_dq__v1": 0.0045,
+      "total_balance__v1": 0.0004
+    },
+    "2022-01": {
+      "open_trades__v1": 0.0037,
+      "oldest_trade_months__v1": 0.1949,
+      "rev_util__v1": 0.0008,
+      "rev_util__v2": 0.0009,
+      "rev_util_max_6m__v1": 0.0011,
+      "rev_bal_slope_12m__v1": 0.0011,
+      "transactor_share_12m__v1": 0.0,
+      "pay_ratio_6m__v1": 0.0008,
+      "inst_paydown_12m__v1": 0.0033,
+      "dq30_trades_12m__v1": 0.0009,
+      "worst_bucket_24m__v1": 0.0005,
+      "months_since_dq__v1": 0.0108,
+      "total_balance__v1": 0.0008
+    },
+    "2022-04": {
+      "open_trades__v1": 0.0076,
+      "oldest_trade_months__v1": 0.3375,
+      "rev_util__v1": 0.0006,
+      "rev_util__v2": 0.0006,
+      "rev_util_max_6m__v1": 0.0011,
+      "rev_bal_slope_12m__v1": 0.0006,
+      "transactor_share_12m__v1": 0.0,
+      "pay_ratio_6m__v1": 0.0014,
+      "inst_paydown_12m__v1": 0.0049,
+      "dq30_trades_12m__v1": 0.0013,
+      "worst_bucket_24m__v1": 0.0007,
+      "months_since_dq__v1": 0.0164,
+      "total_balance__v1": 0.0014
+    },
+    "2022-07": {
+      "open_trades__v1": 0.0132,
+      "oldest_trade_months__v1": 0.4928,
+      "rev_util__v1": 0.0011,
+      "rev_util__v2": 0.0006,
+      "rev_util_max_6m__v1": 0.0006,
+      "rev_bal_slope_12m__v1": 0.0014,
+      "transactor_share_12m__v1": 0.0,
+      "pay_ratio_6m__v1": 0.0024,
+      "inst_paydown_12m__v1": 0.0036,
+      "dq30_trades_12m__v1": 0.0006,
+      "worst_bucket_24m__v1": 0.0007,
+      "months_since_dq__v1": 0.0166,
+      "total_balance__v1": 0.0024
+    },
+    "2022-10": {
+      "open_trades__v1": 0.0193,
+      "oldest_trade_months__v1": 0.6572,
+      "rev_util__v1": 0.0018,
+      "rev_util__v2": 0.0018,
+      "rev_util_max_6m__v1": 0.0009,
+      "rev_bal_slope_12m__v1": 0.0011,
+      "transactor_share_12m__v1": 0.0001,
+      "pay_ratio_6m__v1": 0.004,
+      "inst_paydown_12m__v1": 0.0044,
+      "dq30_trades_12m__v1": 0.0001,
+      "worst_bucket_24m__v1": 0.0003,
+      "months_since_dq__v1": 0.0112,
+      "total_balance__v1": 0.0035
+    },
+    "2023-01": {
+      "open_trades__v1": 0.0263,
+      "oldest_trade_months__v1": 0.814,
+      "rev_util__v1": 0.0014,
+      "rev_util__v2": 0.0009,
+      "rev_util_max_6m__v1": 0.0015,
+      "rev_bal_slope_12m__v1": 0.0016,
+      "transactor_share_12m__v1": 0.0,
+      "pay_ratio_6m__v1": 0.0042,
+      "inst_paydown_12m__v1": 0.0064,
+      "dq30_trades_12m__v1": 0.0,
+      "worst_bucket_24m__v1": 0.0001,
+      "months_since_dq__v1": 0.008,
+      "total_balance__v1": 0.0044
+    },
+    "2023-04": {
+      "open_trades__v1": 0.0342,
+      "oldest_trade_months__v1": 0.9722,
+      "rev_util__v1": 0.0025,
+      "rev_util__v2": 0.0012,
+      "rev_util_max_6m__v1": 0.0014,
+      "rev_bal_slope_12m__v1": 0.0024,
+      "transactor_share_12m__v1": 0.0001,
+      "pay_ratio_6m__v1": 0.0052,
+      "inst_paydown_12m__v1": 0.0084,
+      "dq30_trades_12m__v1": 0.0,
+      "worst_bucket_24m__v1": 0.0005,
+      "months_since_dq__v1": 0.0077,
+      "total_balance__v1": 0.0057
+    },
+    "2023-07": {
+      "open_trades__v1": 0.042,
+      "oldest_trade_months__v1": 1.13,
+      "rev_util__v1": 0.0037,
+      "rev_util__v2": 0.0016,
+      "rev_util_max_6m__v1": 0.0015,
+      "rev_bal_slope_12m__v1": 0.0034,
+      "transactor_share_12m__v1": 0.0001,
+      "pay_ratio_6m__v1": 0.0081,
+      "inst_paydown_12m__v1": 0.0096,
+      "dq30_trades_12m__v1": 0.0008,
+      "worst_bucket_24m__v1": 0.0021,
+      "months_since_dq__v1": 0.0098,
+      "total_balance__v1": 0.0079
+    },
+    "2023-10": {
+      "open_trades__v1": 0.0519,
+      "oldest_trade_months__v1": 1.2813,
+      "rev_util__v1": 0.0051,
+      "rev_util__v2": 0.0021,
+      "rev_util_max_6m__v1": 0.0015,
+      "rev_bal_slope_12m__v1": 0.0039,
+      "transactor_share_12m__v1": 0.0001,
+      "pay_ratio_6m__v1": 0.0099,
+      "inst_paydown_12m__v1": 0.0096,
+      "dq30_trades_12m__v1": 0.0027,
+      "worst_bucket_24m__v1": 0.0046,
+      "months_since_dq__v1": 0.0145,
+      "total_balance__v1": 0.0094
+    },
+    "2024-01": {
+      "open_trades__v1": 0.0633,
+      "oldest_trade_months__v1": 1.437,
+      "rev_util__v1": 0.0059,
+      "rev_util__v2": 0.002,
+      "rev_util_max_6m__v1": 0.0022,
+      "rev_bal_slope_12m__v1": 0.0038,
+      "transactor_share_12m__v1": 0.0001,
+      "pay_ratio_6m__v1": 0.0113,
+      "inst_paydown_12m__v1": 0.0097,
+      "dq30_trades_12m__v1": 0.0033,
+      "worst_bucket_24m__v1": 0.0071,
+      "months_since_dq__v1": 0.0157,
+      "total_balance__v1": 0.011
+    },
+    "2024-04": {
+      "open_trades__v1": 0.0712,
+      "oldest_trade_months__v1": 1.589,
+      "rev_util__v1": 0.0066,
+      "rev_util__v2": 0.0023,
+      "rev_util_max_6m__v1": 0.002,
+      "rev_bal_slope_12m__v1": 0.0044,
+      "transactor_share_12m__v1": 0.0001,
+      "pay_ratio_6m__v1": 0.012,
+      "inst_paydown_12m__v1": 0.0105,
+      "dq30_trades_12m__v1": 0.0038,
+      "worst_bucket_24m__v1": 0.0091,
+      "months_since_dq__v1": 0.0145,
+      "total_balance__v1": 0.0135
+    },
+    "2024-07": {
+      "open_trades__v1": 0.0787,
+      "oldest_trade_months__v1": 1.7284,
+      "rev_util__v1": 0.0072,
+      "rev_util__v2": 0.0023,
+      "rev_util_max_6m__v1": 0.0023,
+      "rev_bal_slope_12m__v1": 0.0063,
+      "transactor_share_12m__v1": 0.0001,
+      "pay_ratio_6m__v1": 0.0136,
+      "inst_paydown_12m__v1": 0.0126,
+      "dq30_trades_12m__v1": 0.0044,
+      "worst_bucket_24m__v1": 0.0101,
+      "months_since_dq__v1": 0.0145,
+      "total_balance__v1": 0.0146
+    },
+    "2024-10": {
+      "open_trades__v1": 0.0895,
+      "oldest_trade_months__v1": 1.8611,
+      "rev_util__v1": 0.0079,
+      "rev_util__v2": 0.0032,
+      "rev_util_max_6m__v1": 0.0027,
+      "rev_bal_slope_12m__v1": 0.0066,
+      "transactor_share_12m__v1": 0.0001,
+      "pay_ratio_6m__v1": 0.0161,
+      "inst_paydown_12m__v1": 0.013,
+      "dq30_trades_12m__v1": 0.0042,
+      "worst_bucket_24m__v1": 0.0111,
+      "months_since_dq__v1": 0.0163,
+      "total_balance__v1": 0.0169
+    }
+  },
+  "definition_change": {
+    "archive": "2023-06",
+    "psi_rev_util_v1_to_v2": 0.0233,
+    "consumers_with_v1_only": 1791
+  },
+  "lookup": {
+    "files_before": 44,
+    "files_after": 23,
+    "median_seconds_before": 0.365,
+    "median_seconds_after": 0.366
+  },
+  "bench_seconds": 842.2
+}
