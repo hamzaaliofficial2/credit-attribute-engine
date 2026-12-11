@@ -1,0 +1,116 @@
+# Credit attribute catalog. Each attribute is (name, version): a definition change is a new version,
+# never an edit, so a model trained on v1 keeps getting v1. Compiled to Spark SQL by compiler.py and
+# re-implemented independently in reference.py (the parity test compares the two).
+#
+# Every attribute is computed over the tradeline-month view of one archive, with these columns:
+#   consumer_id, tradeline_id, product, month, open_month, credit_limit, original_amount, balance,
+#   scheduled_payment, actual_payment, bucket (0 current, 1..5 = 30..150 dpd, 6 charge-off), status,
+#   lookback  = archive - month   (0 = the archive month itself)
+#   is_latest = this is the tradeline's most recent month in the view
+# agg kinds:
+#   count_distinct | sum | max | min | avg       over the filtered rows
+#   ratio          sum(numerator) / sum(denominator)
+#   monthly_max_ratio  per month: sum(numerator)/sum(denominator); then the max over months
+#   slope          per month: sum(expr); then the OLS slope over -lookback (per month, oldest -> newest)
+#   change_ratio   per month: sum(expr); (value at the latest month - value `span` months earlier) / earlier value
+catalog_version: "2024.2"
+attributes:
+  - name: open_trades
+    version: 1
+    description: Open tradelines in their latest reported month
+    where: "is_latest AND status = 'open'"
+    agg: count_distinct
+    expr: tradeline_id
+
+  - name: oldest_trade_months
+    version: 1
+    description: Age in months of the oldest tradeline on file
+    where: "is_latest"
+    agg: max
+    expr: "lookback + month - open_month"
+
+  - name: rev_util
+    version: 1
+    description: Aggregate revolving utilisation, latest month, every card on file
+    where: "is_latest AND product = 'card'"
+    agg: ratio
+    numerator: balance
+    denominator: credit_limit
+
+  - name: rev_util
+    version: 2
+    description: "Aggregate revolving utilisation, latest month, open cards reported in the last 3 months only (v1 kept charged-off and stale cards)"
+    where: "is_latest AND product = 'card' AND status = 'open' AND lookback < 3"
+    agg: ratio
+    numerator: balance
+    denominator: credit_limit
+
+  - name: rev_util_max_6m
+    version: 1
+    description: Highest monthly aggregate revolving utilisation in the last 6 months
+    where: "product = 'card' AND lookback < 6"
+    agg: monthly_max_ratio
+    numerator: balance
+    denominator: credit_limit
+
+  - name: rev_bal_slope_12m
+    version: 1
+    description: Trend of total revolving balance over 12 months (dollars per month)
+    where: "product = 'card' AND lookback < 12"
+    agg: slope
+    expr: balance
+
+  - name: transactor_share_12m
+    version: 1
+    description: Share of card-months with a balance where the payment cleared the balance (transactor behaviour)
+    where: "product = 'card' AND lookback < 12 AND balance > 0"
+    agg: avg
+    # integer form of "payment >= 95% of balance": `0.95 * balance` is DECIMAL (exact) in Spark SQL but
+    # binary float in pandas/numpy, and the two disagree exactly at the boundary (found by the parity test)
+    expr: "CASE WHEN 20 * actual_payment >= 19 * balance THEN 1.0 ELSE 0.0 END"
+
+  - name: pay_ratio_6m
+    version: 1
+    description: Actual over scheduled payments, last 6 months, all trades with a scheduled payment
+    where: "lookback < 6 AND scheduled_payment > 0"
+    agg: ratio
+    numerator: actual_payment
+    denominator: scheduled_payment
+
+  - name: inst_paydown_12m
+    version: 1
+    description: "Relative reduction of total installment balance over the last 12 reported months (latest month vs 11 months before it)"
+    where: "product IN ('auto', 'installment', 'student') AND lookback <= 12"
+    agg: change_ratio
+    expr: balance
+    span: 11
+
+  - name: dq30_trades_12m
+    version: 1
+    description: Tradelines 30+ days past due at least once in the last 12 months
+    where: "lookback < 12 AND bucket >= 1"
+    agg: count_distinct
+    expr: tradeline_id
+
+  - name: worst_bucket_24m
+    version: 1
+    description: Worst delinquency bucket in the last 24 months
+    where: "lookback < 24"
+    agg: max
+    expr: bucket
+    default: 0
+
+  - name: months_since_dq
+    version: 1
+    description: Months since the most recent 30+ delinquency (99 = none on file)
+    where: "bucket >= 1"
+    agg: min
+    expr: lookback
+    default: 99
+
+  - name: total_balance
+    version: 1
+    description: Total balance across open trades, latest month
+    where: "is_latest AND status = 'open'"
+    agg: sum
+    expr: balance
