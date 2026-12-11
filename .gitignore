@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+# generated bureau data, the Delta lake and Spark scratch: rebuilt by `credit-attrs generate` / `load`
+data/
+spark-warehouse/
+metastore_db/
+derby.log
+*.log
+*.parquet
+*.duckdb
